@@ -1,67 +1,389 @@
-const express = require("express");
+FULL SYSTEM BUILD — TheScripto (Human Truth Experience Platform)
 
-const cors = require("cors");
+=====================================
 
-const { createClient } = require("@supabase/supabase-js");
+1. DESIGN SYSTEM (PREMIUM UI)
 
-const app = express();
+=====================================
 
-app.use(cors());
+Apply global UI style:
 
-app.use(express.json());
+Background: #0D0D0D  
 
-// ✅ Supabase connection
+Cards: #1A1A1A  
 
-const supabase = createClient(
+Primary Accent: #3B82F6  
 
-  process.env.SUPABASE_URL,
+Premium Accent: #F59E0B  
 
-  process.env.SUPABASE_ANON_KEY
+Success: #22C55E  
 
-);
+Error: #EF4444  
 
-// ✅ Home route
+Text Primary: #FFFFFF  
 
-app.get("/", (req, res) => {
+Text Secondary: #A1A1AA  
 
-  res.send("Me2You backend is running 🚀");
+Typography:
 
-});
+- Clean modern iOS-style (HabitKit feel)
 
-// ✅ Health check
+- Bold headings
 
-app.get("/health", (req, res) => {
+- Minimal clutter
 
-  res.json({ status: "ok" });
+Layout:
 
-});
+- Card-based UI
 
-// ✅ TEST DATABASE CONNECTION
+- Rounded corners (16px)
 
-app.get("/test-db", async (req, res) => {
+- Mobile-first
 
-  const { data, error } = await supabase
+- Spacious spacing
 
-    .from("users")
+=====================================
 
-    .select("*")
+2. HEADER
 
-    .limit(1);
+=====================================
 
-  if (error) {
+Title: TheScripto  
 
-    return res.status(500).json({ error: error.message });
+Subtitle:  
 
-  }
+Human Scripts — Real people • Verified stories • Fact-based • 10/10  
 
-  res.json({ success: true, data });
+Top Stats Bar:
 
-});
+- Truth Score Avg: 9.2/10
 
-const PORT = process.env.PORT || 3000;
+- Bot Content: 0%
 
-app.listen(PORT, () => {
+- #1 Human Truth Platform
 
-  console.log("Server running on port " + PORT);
+CTA Button:
 
-});
++ Share Experience
+
+=====================================
+
+3. SEARCH + FILTER SYSTEM
+
+=====================================
+
+Search:
+
+"Search by name, area or keyword..."
+
+Filters:
+
+All | Person | Business | Service | Relations
+
+=====================================
+
+4. CREATE EXPERIENCE FORM (FULL UPGRADE)
+
+=====================================
+
+SECTION A — SUBJECT INFO
+
+- First Name (required)
+
+- Last Name (optional)
+
+- Postcode (optional)
+
+- Area (dropdown UK regions)
+
+UK Area Options:
+
+London, Manchester, Birmingham, Glasgow, Leeds, Liverpool, Sheffield, Bristol, Nottingham, Leicester, Other UK
+
+SECTION B — PERSON DETAILS (OPTIONAL)
+
+- Age (optional)
+
+- Sex (dropdown: Male / Female / Prefer not to say)
+
+- Status (dropdown: Friend / Ex / Colleague / Business / Other)
+
+SECTION C — EXPERIENCE
+
+- Experience Content (text area)
+
+SECTION D — SCORING SYSTEM (1–10 sliders)
+
+- Trust
+
+- Communication
+
+- Consistency
+
+- Respect
+
+Auto-calculate:
+
+Final Score = average of all sliders
+
+Display:
+
+Final Score (large): X.X / 10
+
+=====================================
+
+5. IMAGE UPLOAD SYSTEM (NEW)
+
+=====================================
+
+Add image upload option:
+
+- Upload 1 image OR select from device
+
+- Cost: £0.50 per image
+
+- Multiple images allowed (charged per upload)
+
+Rules:
+
+- Image attaches to post
+
+- Stored with experience
+
+- Only available after payment or credit deduction
+
+=====================================
+
+6. EMAIL SHARE FEATURE (NEW)
+
+=====================================
+
+Add option after posting:
+
+"Send Experience via Email"
+
+Rules:
+
+- Paid feature
+
+- User enters email address list
+
+- Sends formatted experience summary
+
+- Limited number of emails per post (configurable)
+
+=====================================
+
+7. PAYMENT SYSTEM
+
+=====================================
+
+Triggers:
+
+- £0.50 per post (if no credit)
+
+- £0.50 per image upload
+
+- Email share = paid add-on
+
+Credits:
+
+- 1 free credit on signup
+
+- Referral = +1 credit
+
+- Engagement reward = +1 credit at 10 likes
+
+=====================================
+
+8. POST CARD DESIGN
+
+=====================================
+
+Each post displays:
+
+- Name (bold)
+
+- Area tag
+
+- Category badge
+
+Tags:
+
+- Verified
+
+- Community Verified
+
+- Private Circle
+
+Score display:
+
+- Large numeric score (e.g. 8.7/10)
+
+Mini bars:
+
+- Trust
+
+- Communication
+
+- Consistency
+
+- Respect
+
+Content preview (max 3–4 lines)
+
+Buttons:
+
+👍 Like  
+
+⚠️ Report  
+
+Color logic:
+
+8–10 → Green  
+
+5–7 → Neutral  
+
+0–4 → Red  
+
+=====================================
+
+9. PRIVATE DISCUSSION FEATURE
+
+=====================================
+
+Button:
+
+"Start Private Discussion"
+
+Rules:
+
+- Paid users only
+
+- Invite-only access
+
+- Auto-expire after time
+
+- Extend via payment or engagement
+
+=====================================
+
+10. LANDING SECTION
+
+=====================================
+
+Headline:
+
+Real experiences about real people.
+
+Subtext:
+
+Not fake reviews. Not ratings. Real human experiences based on interaction.
+
+CTA:
+
+Start Sharing
+
+=====================================
+
+11. PRICING SUMMARY
+
+=====================================
+
+- £0.50 per post
+
+- £0.50 per image upload
+
+- Free starter credit
+
+- Referral rewards
+
+- Engagement rewards
+
+=====================================
+
+12. SAFETY SYSTEM
+
+=====================================
+
+Block words:
+
+["kill","threat","violence","address","phone"]
+
+Auto tone moderation:
+
+Convert aggressive language into neutral phrasing
+
+Enable:
+
+- Report system
+
+- Auto-hide high reported posts
+
+- Trust score adjustment
+
+=====================================
+
+13. SAMPLE DATA
+
+=====================================
+
+1.
+
+Name: James K  
+
+Area: London  
+
+Content: Reliable and consistent over time  
+
+Score: 8.6  
+
+2.
+
+Name: Sarah M  
+
+Area: Manchester  
+
+Content: Good communication but inconsistent reliability  
+
+Score: 6.4  
+
+3.
+
+Name: Alex R  
+
+Area: Glasgow  
+
+Content: Friendly but unpredictable behaviour patterns  
+
+Score: 5.9  
+
+=====================================
+
+14. FINAL CTA
+
+=====================================
+
+Join TheScripto — The first human-to-human experience platform.
+
+Button:
+
+Start Now
+
+=====================================
+
+15. UI RULES
+
+=====================================
+
+- Clean spacing
+
+- No clutter
+
+- Premium feel
+
+- Mobile optimized
+
+- Fast interactions
+
+- High trust visual system
